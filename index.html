@@ -377,9 +377,12 @@ footer p:last-child{margin:0}
     if(zh)u.searchParams.set('lang','zh-Hant');else u.searchParams.delete('lang');
     try{history.replaceState(null,'',u)}catch(e){}
     lang(zh);
+    if(window.goatcounter&&goatcounter.count)goatcounter.count();
   });
   lang(new URLSearchParams(location.search).get('lang')==='zh-Hant');
+  window.goatcounter={path:function(){return root.lang==='zh-Hant'?'/?lang=zh-Hant':'/'}};
 })();
 </script>
+<script data-goatcounter="https://natsukinateyamashita.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
